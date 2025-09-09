@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Račun {{ bill.id }}</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      @page {
+        margin: 18mm 14mm;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+        gap: 16px;
+      }
+      .card {
+        border: 1px solid #ddd;
+        padding: 20px;
+      }
+      .title {
+        color: #555;
+        font-size: 11px;
+        margin-bottom: 8px;
+      }
+      .big {
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.45;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .muted {
+        color: #555;
+      }
+      .qr {
+        width: 110px;
+        height: 110px;
+        border: 1px dashed #999;
+        display: inline-block;
+      }
+      .rect {
+        border: 2px solid #111;
+        padding: 20px;
+        text-align: center;
+        border-radius: 6px;
+      }
+      .rect .label {
+        font-size: 12px;
+        color: #333;
+        margin-bottom: 8px;
+      }
+      .rect .value {
+        font-size: 22px;
+        font-weight: 800;
+      }
+      .card.accent {
+        background: #111827;
+        color: #e5e7eb;
+        border-color: #0f172a;
+      }
+      .card.accent .title {
+        color: #cbd5e1;
+      }
+      .card.accent .rect {
+        border-color: #93c5fd;
+      }
+      .card.accent .rect .label {
+        color: #cbd5e1;
+      }
+      .card.accent .rect .value {
+        color: #93c5fd;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid">
+      <div class="card">
+        <div class="title">Stranka</div>
+        <div class="big">{{ customer.name }}</div>
+        <div class="big">{{ customer.address }}</div>
+        <div style="margin-top: 12px">
+          <span class="muted">Številka merilnika:</span>
+          <strong>{{ bill.equipment_number }}</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <div>
+            <div class="title">Izdano</div>
+            <div><strong>{{ issued_at }}</strong> — Ljubljana</div>
+          </div>
+          <div class="qr"></div>
+        </div>
+        <div style="margin-top: 12px">
+          <div class="title">IBAN</div>
+          <div><strong>[REDACTED]</strong></div>
+        </div>
+        <div style="margin-top: 12px">
+          <div class="title">Obračunski mesec</div>
+          <div><strong>{{ billing_month }}</strong></div>
+        </div>
+      </div>
+
+      <div class="card accent">
+        <div class="rect">
+          <div class="label">Skupni znesek (EUR)</div>
+          <div class="value">{{ '%.2f' % bill.amount }}</div>
+        </div>
+        <div style="margin-top: 14px">
+          Obdobje: {{ bill.from_date }} → {{ bill.to_date }}
+        </div>
+      </div>
+
+      <div class="card accent">
+        <div class="rect">
+          <div class="label">Rok plačila</div>
+          <div class="value">{{ payment_deadline }}</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
